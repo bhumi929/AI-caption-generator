@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Caption Generator</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<button onclick="toggleTheme()" class="theme-btn">🌙 Toggle Mode</button>
+
+<h1>🤖 AI Caption Generator</h1>
+
+
+<!-- STEP 1 -->
+<div id="step1">
+<label>🌍 Select Platform</label>
+
+<select id="platform" onchange="showTone()">
+<option value="">Select Platform</option>
+<option value="Instagram">📸 Instagram</option>
+<option value="LinkedIn">💼 LinkedIn</option>
+<option value="Twitter">🐦 Twitter (X)</option>
+<option value="YouTube">▶ YouTube</option>
+<option value="GitHub">💻 GitHub</option>
+</select>
+
+</div>
+
+
+<!-- STEP 2 -->
+<div id="step2" style="display:none;">
+
+<label>🎭 Select Tone</label>
+
+<select id="tone" onchange="showEmoji()">
+<option value="">Select Tone</option>
+<option value="Professional">💼 Professional</option>
+<option value="Funny">😂 Funny</option>
+<option value="Motivational">🔥 Motivational</option>
+<option value="Casual">😊 Casual</option>
+</select>
+
+</div>
+
+
+<!-- STEP 3 -->
+<div id="step3" style="display:none;">
+
+<label>✨ Emoji Level</label>
+
+<select id="emojiLevel" onchange="showTopic()">
+<option value="">Select Emoji</option>
+<option value="none">🚫 No Emojis</option>
+<option value="low">🙂 Low</option>
+<option value="medium">😎🔥 Medium</option>
+<option value="high">🚀✨🔥 High</option>
+</select>
+
+</div>
+
+
+<!-- STEP 4 -->
+<div id="step4" style="display:none;">
+
+<label>📝 Enter Topic</label>
+
+<input type="text" id="topic" placeholder="Travel, Coding...">
+
+<button onclick="generateCaption()">Generate Caption ✨</button>
+
+</div>
+
+
+<!-- LOADER -->
+<div id="loader" style="display:none;margin-top:20px;">
+⏳ AI is generating caption...
+</div>
+
+
+<!-- RESULT SECTION -->
+<div id="result-section" style="display:none;">
+
+<h2 align="center">Your Caption</h2>
+
+<div class="result-box">
+
+<p id="result"></p>
+
+<p id="charInfo"></p>
+
+<p id="wordCount"></p>
+
+<button class="copy-btn" onclick="copyText()">Copy 📋</button>
+
+<button onclick="downloadCaption()">Download ⬇</button>
+
+</div>
+
+
+<h3>Recent Captions</h3>
+
+<div id="history"></div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
